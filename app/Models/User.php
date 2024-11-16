@@ -21,6 +21,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
+        'role',
     ];
 
     /**
@@ -42,4 +44,27 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    public function employee()
+    {
+        return $this->hasOne(Employee::class);
+    }
+
+
+    public function isAdmin()
+    {
+        return $this->role === 'Administrateur';
+    }
+
+    // Vérifie si l'utilisateur est un Gestionnaire
+    public function isManager()
+    {
+        return $this->role === 'Gestionnaire';
+    }
+
+    // Vérifie si l'utilisateur est un Employé
+    public function isEmployee()
+    {
+        return $this->role === 'Employé';
+    }
 }

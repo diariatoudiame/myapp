@@ -8,4 +8,16 @@ use Illuminate\Database\Eloquent\Model;
 class Contract extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'employee_id',
+        'contract_type',
+        'start_date',
+        'end_date',
+        'salary',
+    ];
+
+    public function employee()
+    {
+        return $this->belongsTo(Employee::class);
+    }
 }

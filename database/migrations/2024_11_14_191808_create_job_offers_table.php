@@ -18,9 +18,9 @@ return new class extends Migration
             $table->string('contract_type');
             $table->integer('min_salary')->nullable();
             $table->integer('max_salary')->nullable();
-            $table->date('publication_date');
+            $table->date('publication_date')->nullable();
             $table->date('limit_date');
-            $table->enum('status', ['ouverte', 'fermee', 'en_cours']);
+            $table->enum('status', ['brouillon', 'publiée', 'en_cours_d_etude', 'fermé'])->default('brouillon');
             $table->json('competences');
             $table->string('departement');
             $table->string('position');
